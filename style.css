@@ -159,6 +159,17 @@ body {
     color: #0f3b53;
 }
 
+.contact-link {
+    color: #334155;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-link:hover,
+.contact-link:focus {
+    color: #087ea4;
+}
+
 .contact-form .form-control {
     border-color: #cbdde3;
     background-color: #fbfdfe;
