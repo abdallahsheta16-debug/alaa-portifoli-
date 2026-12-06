@@ -4,17 +4,43 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #212529;
+    color: #1e293b;
     line-height: 1.7;
-    background: #e8ebee;
+    background: #eef5f7;
 }
 
 .navbar {
-    background: rgba(17, 24, 39, 0.95);
+    background: rgba(9, 30, 48, 0.96) !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
 }
 
 .navbar-brand {
     letter-spacing: 0.08em;
+    color: #e0f2fe !important;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8, #0e7490);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+}
+
+.navbar .nav-link {
+    color: #cbd5e1;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #38bdf8 !important;
 }
 
 .navbar-toggler {
@@ -29,20 +55,26 @@ body {
 .hero-section {
     min-height: 100vh;
     padding-top: 100px;
-    background: linear-gradient(135deg, #1f2937 0%, #3b4a63 100%);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 28rem),
+        linear-gradient(135deg, #081b33 0%, #123b54 58%, #0e7490 100%);
 }
 
 .hero-card {
     border: none;
+    border-top: 4px solid #38bdf8;
+    background: #f8fbfc;
 }
 
 .hero-card .avatar {
-    width: 138px;
-    height: 138px;
+    width: 190px;
+    height: 190px;
     margin: 0 auto;
     border-radius: 50%;
     overflow: hidden;
-    background: #475569;
+    background: #dceaf0;
+    border: 5px solid #38bdf8;
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.24);
     display: grid;
     place-items: center;
 }
@@ -51,7 +83,15 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 28%;
     display: block;
+    transform: scale(1.22);
+    transform-origin: center 28%;
+    transition: transform 0.35s ease;
+}
+
+.hero-card .avatar:hover img {
+    transform: scale(1.32);
 }
 
 .section-padding {
@@ -62,7 +102,7 @@ body {
     font-size: clamp(2rem, 2.5vw, 2.5rem);
     font-weight: 700;
     margin-bottom: 1rem;
-    color: #102a43;
+    color: #0f3b53;
 }
 
 .letter-spacing {
@@ -76,67 +116,72 @@ body {
     overflow: hidden;
 }
 
-.feature-card, .skill-card, .project-card, .contact-form {
+.feature-card, .skill-card, .contact-form {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     background: #ffffff;
 }
 
-.feature-card:hover, .skill-card:hover, .project-card:hover, .contact-form:hover {
+.feature-card:hover, .skill-card:hover, .contact-form:hover {
     transform: translateY(-6px);
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 24px 60px rgba(14, 116, 144, 0.16);
+    border-color: rgba(14, 165, 233, 0.28);
 }
 
-.skill-icon, .project-icon {
-    font-size: 2.5rem;
+.feature-card,
+.skill-card,
+.contact-form {
+    border: 1px solid #dbe7eb;
 }
 
 .skill-icon {
-    color: #0f172a;
+    font-size: 2.5rem;
+    color: #0e7490;
 }
 
-.project-preview {
-    min-height: 220px;
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    color: #ffffff;
+#skills .row > div:nth-child(1) .skill-icon {
+    color: #e11d48;
 }
 
-.project-preview::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45));
+#skills .row > div:nth-child(2) .skill-icon {
+    color: #0284c7;
 }
 
-.project-preview > * {
-    position: relative;
-    z-index: 1;
+#skills .row > div:nth-child(3) .skill-icon {
+    color: #d97706;
 }
 
-.project-card .project-icon {
-    font-size: 3rem;
-    color: rgba(255, 255, 255, 0.85);
+#skills .row > div:nth-child(4) .skill-icon {
+    color: #059669;
 }
-
 
 .contact-form label {
     font-weight: 600;
+    color: #0f3b53;
+}
+
+.contact-form .form-control {
+    border-color: #cbdde3;
+    background-color: #fbfdfe;
+}
+
+.contact-form .form-control:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.18);
 }
 
 .bg-light {
-    background-color: #f8fafc !important;
+    background: linear-gradient(180deg, #f5f9fa 0%, #eaf3f6 100%) !important;
 }
 
 .btn-primary {
-    background-color: #0f172a;
-    border-color: #0f172a;
+    background-color: #087ea4;
+    border-color: #087ea4;
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-    background-color: #1e293b;
-    border-color: #1e293b;
+    background-color: #075985;
+    border-color: #075985;
 }
 
 .btn-outline-light {
@@ -151,21 +196,22 @@ body {
 }
 
 .footer {
-    background: #111827;
+    background: #091e30;
+    border-top: 3px solid #38bdf8;
 }
 
 .social-links a {
-    color: #475569;
+    color: #087ea4;
     font-size: 1.2rem;
     transition: color 0.2s ease;
 }
 
 .social-links a:hover {
-    color: #0f172a;
+    color: #0c4a6e;
 }
 
 .hero-section .lead {
-    color: #cbd5e1 !important;
+    color: #dbeafe !important;
 }
 
 .text-muted {
